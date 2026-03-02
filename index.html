@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Academia Viral Master - Domine a IA e viralize seus vídeos.">
+    <title>Academia Viral Master | Oferta Especial</title>
+    
+    <!-- Fontes Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@500;700;900&display=swap" rel="stylesheet">
+
+    <!-- Ícones FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* =========================================
+           VARIÁVEIS E RESET
+           ========================================= */
+        :root {
+            --bg-body: #030305;
+            --bg-grid: #0a0a0a;
+            
+            --primary: #00ff9d;       /* Verde Neon */
+            --primary-glow: rgba(0, 255, 157, 0.4);
+            
+            --secondary: #7000ff;     /* Roxo Vibrante */
+            --secondary-glow: rgba(112, 0, 255, 0.4);
+            
+            --accent-viral: #ff4757;  /* Vermelho para modo viral */
+            
+            --text-main: #ffffff;
+            --text-secondary: #a0a0a0;
+            
+            --glass-bg: rgba(20, 20, 20, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-blur: 12px;
+            
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-body);
+            /* Grid Tech Background Sutil */
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Poppins', sans-serif; font-weight: 700; }
+        a { text-decoration: none; transition: all 0.3s ease; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* =========================================
+           UTILITÁRIOS
+           ========================================= */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #fff 30%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Scroll Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================
+           COMPONENTES DE UI
+           ========================================= */
+        /* Botão Principal */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, #00cc7a 100%);
+            color: #000;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 0 20px var(--primary-glow);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255,255,255,0.2);
+            transform: translateX(-100%);
+            transition: 0.5s;
+            z-index: -1;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 30px var(--primary-glow);
+        }
+        .btn:hover::before { transform: translateX(0); }
+        
+        .btn i { margin-left: 10px; transition: margin 0.3s; }
+        .btn:hover i { margin-left: 15px; }
+
+        /* Efeito Pulse */
+        .btn-pulse {
+            animation: pulse-green 2s infinite;
+        }
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(0, 255, 157, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(0, 255, 157, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 255, 157, 0); }
+        }
+
+        /* Toast Notification */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        .toast {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-left: 4px solid var(--primary);
+            color: #fff;
+            padding: 16px 24px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transform: translateX(120%);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            min-width: 300px;
+        }
+        .toast.show { transform: translateX(0); }
+        .toast i { color: var(--primary); font-size: 1.2rem; }
+
+        /* =========================================
+           HERO SECTION
+           ========================================= */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 20px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Canvas de Fundo */
+        #viral-canvas {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0;
+            background: radial-gradient(circle at 50% 50%, #11111b 0%, #000000 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            background: rgba(112, 0, 255, 0.15);
+            border: 1px solid rgba(112, 0, 255, 0.3);
+            color: #fff;
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 25px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 20px rgba(112,0,255,0.2);
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem; /* Responsivo via media query */
+            line-height: 1.1;
+            margin-bottom: 25px;
+            letter-spacing: -1.5px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+            text-shadow: 0 0 30px var(--primary-glow);
+            display: inline-block;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 45px;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Painel de Controle (Simulação) */
+        .sim-panel {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            padding: 10px;
+            border-radius: var(--radius-md);
+            z-index: 10;
+            display: flex;
+            gap: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        
+        .sim-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: #666;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+        }
+        
+        .sim-btn:hover { background: rgba(255,255,255,0.05); color: #fff; }
+        
+        .sim-btn.active {
+            background: rgba(255,255,255,0.1);
+            color: var(--primary);
+            border-color: var(--primary-glow);
+            box-shadow: 0 0 15px rgba(0, 255, 157, 0.1);
+        }
+
+        /* =========================================
+           SOCIAL PROVE
+           ========================================= */
+        .social-proof { padding: 80px 0; position: relative; }
+        
+        .proof-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        .proof-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 25px;
+            border-radius: var(--radius-lg);
+            text-align: left;
+            backdrop-filter: blur(var(--glass-blur));
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .proof-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .proof-header { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+        
+        .avatar { 
+            width: 55px; height: 55px; 
+            border-radius: 50%; object-fit: cover; 
+            border: 2px solid var(--primary); 
+            box-shadow: 0 0 10px rgba(0,255,157,0.2);
+        }
+        
+        .proof-info h5 { color: #fff; font-size: 1.1rem; font-weight: 600; }
+        .proof-info span { font-size: 0.8rem; color: var(--primary); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+        
+        .proof-text { font-size: 0.95rem; color: #ccc; line-height: 1.6; font-style: italic; margin-bottom: 15px; }
+        
+        .revenue-tag { 
+            display: inline-block; 
+            background: rgba(0,255,157,0.1); 
+            color: var(--primary); 
+            padding: 6px 12px; 
+            border-radius: 6px; 
+            font-weight: 700; 
+            font-size: 0.85rem; 
+            border: 1px solid rgba(0,255,157,0.2);
+        }
+
+        /* =========================================
+           MÓDULOS (CURRICULUM)
+           ========================================= */
+        .modules { padding: 80px 0; position: relative; }
+        
+        .section-title { 
+            text-align: center; 
+            font-size: 2.5rem; 
+            margin-bottom: 60px; 
+            line-height: 1.2;
+        }
+
+        .phase-accordion { max-width: 800px; margin: 0 auto; }
+        
+        .phase-item { 
+            background: var(--glass-bg); 
+            border: 1px solid var(--glass-border); 
+            margin-bottom: 15px; 
+            border-radius: var(--radius-md); 
+            overflow: hidden; 
+            transition: all 0.3s ease;
+            backdrop-filter: blur(var(--glass-blur));
+        }
+        
+        .phase-item:hover { border-color: var(--secondary); background: rgba(255,255,255,0.05); }
+        
+        .phase-item summary { 
+            padding: 25px; 
+            cursor: pointer; 
+            list-style: none; 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            position: relative;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: #eee;
+        }
+
+        .phase-item summary::-webkit-details-marker { display: none; }
+        
+        .phase-item summary::after { 
+            content: '\f078'; 
+            font-family: "Font Awesome 6 Free"; 
+            font-weight: 900; 
+            color: var(--primary); 
+            transition: transform 0.3s; 
+        }
+        
+        .phase-item[open] summary::after { transform: rotate(180deg); color: var(--secondary); }
+        .phase-item[open] summary { color: #fff; text-shadow: 0 0 10px rgba(255,255,255,0.3); }
+        
+        .phase-content { 
+            padding: 0 25px 25px; 
+            border-top: 1px solid var(--glass-border); 
+            background: rgba(0,0,0,0.2);
+        }
+        
+        .module-list li { 
+            margin: 12px 0; 
+            padding-left: 25px; 
+            position: relative; 
+            color: #ddd; 
+            font-size: 0.95rem; 
+        }
+        
+        .module-list li::before { 
+            content: '▹'; 
+            color: var(--secondary); 
+            position: absolute; left: 0; 
+            font-weight: bold;
+        }
+
+        /* =========================================
+           OFERTA (PREÇO)
+           ========================================= */
+        .offer-section { 
+            padding: 100px 20px; 
+            text-align: center; 
+            position: relative; 
+            background: radial-gradient(circle at 50% 50%, #150a22 0%, #000 70%);
+        }
+
+        /* Timer de Urgência */
+        .scarcity-bar { 
+            background: rgba(255, 71, 87, 0.1); 
+            border: 1px solid var(--accent-viral); 
+            color: var(--accent-viral); 
+            display: inline-block; 
+            padding: 10px 30px; 
+            border-radius: 50px; 
+            font-weight: 700; 
+            margin-bottom: 40px; 
+            animation: flash-border 2s infinite; 
+            letter-spacing: 1px;
+        }
+        
+        @keyframes flash-border { 
+            0%, 100% { box-shadow: 0 0 0 rgba(255, 71, 87, 0); } 
+            50% { box-shadow: 0 0 20px rgba(255, 71, 87, 0.3); } 
+        }
+        
+        .countdown { 
+            font-family: 'Poppins', sans-serif; 
+            font-weight: 800;
+            letter-spacing: 2px; 
+            font-size: 1.1em;
+        }
+
+        .price-card { 
+            background: linear-gradient(145deg, #111116, #080808);
+            max-width: 500px; 
+            margin: 0 auto; 
+            padding: 50px 30px; 
+            border-radius: 30px; 
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 0 50px rgba(0, 255, 157, 0.05); 
+            position: relative; 
+            overflow: hidden; 
+        }
+
+        /* Brilho Passante no Card */
+        .price-card::before { 
+            content: ''; 
+            position: absolute; 
+            top: 0; left: -100%; 
+            width: 100%; height: 100%; 
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent); 
+            animation: shine 4s infinite; 
+        }
+        @keyframes shine { 
+            0% { left: -100%; } 
+            20% { left: 100%; } 
+            100% { left: 100%; } 
+        }
+
+        .price-header { margin-bottom: 30px; position: relative; z-index: 2; }
+        .old-price { font-size: 1.1rem; color: #555; text-decoration: line-through; font-weight: 500; }
+        
+        .new-price { 
+            font-size: 5rem; 
+            font-weight: 900; 
+            color: var(--primary); 
+            line-height: 1; 
+            font-family: 'Poppins', sans-serif; 
+            margin: 10px 0; 
+            text-shadow: 0 0 30px rgba(0,255,157,0.2); 
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        
+        .new-price small { font-size: 1.5rem; color: #fff; vertical-align: super; margin-top: 10px; }
+        
+        .installments { color: #888; font-size: 0.9rem; margin-bottom: 25px; font-weight: 600; }
+        .price-tag-sub { font-size: 0.75rem; color: var(--primary); text-transform: uppercase; letter-spacing: 2px; margin-top: 5px; display: block; font-weight: 700; }
+
+        .features-list { text-align: left; margin-bottom: 40px; position: relative; z-index: 2; }
+        .features-list li { margin-bottom: 15px; display: flex; align-items: center; gap: 12px; font-size: 1rem; color: #ccc; }
+        .features-list i { color: var(--primary); background: rgba(0,255,157,0.1); padding: 5px; border-radius: 50%; font-size: 0.8rem; }
+
+        .guarantee { 
+            margin-top: 30px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 15px; 
+            font-size: 0.85rem; 
+            color: #777; 
+            border-top: 1px solid #222; 
+            padding-top: 25px; 
+            position: relative; z-index: 2;
+        }
+
+        /* =========================================
+           FAQ
+           ========================================= */
+        .faq-section { padding: 80px 20px; background: #08080a; }
+        .faq-container { max-width: 800px; margin: 0 auto; }
+        
+        .faq-item { 
+            border-bottom: 1px solid #222; 
+            margin-bottom: 10px;
+        }
+        
+        .faq-item summary { 
+            padding: 20px 5px; 
+            cursor: pointer; 
+            font-weight: 600; 
+            list-style: none; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            color: #eee;
+            font-family: 'Poppins', sans-serif;
+            transition: color 0.3s;
+        }
+        
+        .faq-item summary:hover { color: var(--primary); }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item summary::after { content: '+'; font-size: 1.2rem; color: var(--primary); }
+        .faq-item[open] summary::after { content: '-'; }
+        
+        .faq-item p { 
+            padding-bottom: 25px; 
+            color: #999; 
+            font-size: 0.95rem; 
+            line-height: 1.7;
+        }
+
+        /* =========================================
+           FOOTER & STICKY
+           ========================================= */
+        footer { padding: 50px 20px; text-align: center; border-top: 1px solid #111; color: #444; font-size: 0.85rem; background: #000; }
+
+        .sticky-cta { 
+            position: fixed; bottom: 0; left: 0; width: 100%; 
+            background: rgba(5, 5, 5, 0.95); 
+            backdrop-filter: blur(10px);
+            padding: 15px 20px; 
+            z-index: 999; 
+            display: none; 
+            border-top: 1px solid var(--primary); 
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.8); 
+        }
+        
+        .sticky-content { display: flex; justify-content: space-between; align-items: center; max-width: 1100px; margin: 0 auto; }
+        
+        .sticky-price { display: flex; flex-direction: column; }
+        .sticky-price span:first-child { font-size: 0.7rem; color: #888; text-transform: uppercase; }
+        .sticky-price span:last-child { color: var(--primary); font-weight: 800; font-size: 1.3rem; line-height: 1; }
+        
+        .sticky-btn { padding: 10px 25px; font-size: 0.9rem; }
+
+        /* =========================================
+           MEDIA QUERIES
+           ========================================= */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .new-price { font-size: 3.5rem; }
+            .sticky-cta { display: block; }
+            .hero { padding-bottom: 120px; } /* Espaço para o sticky se necessário */
+            .sim-panel { 
+                bottom: 80px; 
+                right: 50%; 
+                transform: translateX(50%); 
+                width: max-content; 
+                border-radius: 50px;
+            }
+            .phase-item summary { padding: 20px; font-size: 0.95rem; }
+            .phase-content { padding: 0 20px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NOTIFICAÇÕES (TOAST) -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <!-- Canvas Animation -->
+        <canvas id="viral-canvas"></canvas>
+
+        <div class="container hero-content">
+            <div class="hero-badge reveal">
+                <i class="fas fa-star"></i> PROMOÇÃO DE LANÇAMENTO
+            </div>
+            
+            <h1 class="reveal">
+                Domine a IA e <br>
+                <span class="text-gradient">Viralize</span>
+            </h1>
+            
+            <p class="reveal">
+                O sistema completo que usa Inteligência Artificial para transformar vídeos simples em dinheiro. Comece hoje com investimento simbólico.
+            </p>
+            
+            <!-- CTA Principal - LINK ATUALIZADO -->
+            <a href="https://pay.kiwify.com.br/uqrqMFQ" target="_blank" class="btn btn-pulse reveal">
+                QUERO COMEÇAR AGORA <i class="fas fa-arrow-right"></i>
+            </a>
+            
+            <p style="margin-top: 25px; font-size: 0.8rem; color: #555; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                <i class="fas fa-lock"></i> Compra 100% Segura • Acesso Imediato
+            </p>
+        </div>
+
+        <!-- Controles da Animação -->
+        <div class="sim-panel reveal">
+            <button class="sim-btn active" id="mode-normal" onclick="setMode('normal')" aria-label="Modo Rede Neural">
+                <i class="fas fa-globe"></i> <span style="display:none; @media(min-width:600px){display:inline}">Rede</span>
+            </button>
+            <button class="sim-btn" id="mode-viral" onclick="setMode('viral')" aria-label="Modo Viral">
+                <i class="fas fa-fire"></i> <span style="display:none; @media(min-width:600px){display:inline}">Viral</span>
+            </button>
+            <button class="sim-btn" id="mode-ai" onclick="setMode('ai')" aria-label="Modo IA">
+                <i class="fas fa-brain"></i> <span style="display:none; @media(min-width:600px){display:inline}">IA Boost</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- SOCIAL PROVE -->
+    <section class="social-proof">
+        <div class="container">
+            <h2 class="section-title reveal">Quem aplica, <span class="text-gradient">Resulta</span></h2>
+            <p class="reveal" style="text-align: center; color: #888; margin-top: -40px; margin-bottom: 40px;">
+                Resultados reais de alunos que saíram do zero.
+            </p>
+            
+            <div class="proof-grid">
+                <!-- Aluno 1 -->
+                <div class="proof-card reveal">
+                    <div class="proof-header">
+                        <img src="https://picsum.photos/seed/user1/100/100" alt="Carlos Mendes" class="avatar">
+                        <div class="proof-info">
+                            <h5>Carlos Mendes</h5>
+                            <span>Fase 4 Concluída</span>
+                        </div>
+                    </div>
+                    <p class="proof-text">"Com as IAs do curso, faço em 1 hora o que levava 2 dias. O curso se pagou na primeira semana."</p>
+                    <span class="revenue-tag">+R$ 4.500/mês</span>
+                </div>
+                
+                <!-- Aluno 2 -->
+                <div class="proof-card reveal">
+                    <div class="proof-header">
+                        <img src="https://picsum.photos/seed/user2/100/100" alt="Fernanda Costa" class="avatar">
+                        <div class="proof-info">
+                            <h5>Fernanda Costa</h5>
+                            <span>Fase 5 Concluída</span>
+                        </div>
+                    </div>
+                    <p class="proof-text">"O módulo de monetização abriu minha cabeça. Hoje vivo de renda passiva com criadores virtuais."</p>
+                    <span class="revenue-tag">R$ 12.000 em Escala</span>
+                </div>
+
+                <!-- Aluno 3 -->
+                <div class="proof-card reveal">
+                    <div class="proof-header">
+                        <img src="https://picsum.photos/seed/user3/100/100" alt="Pedro Alvez" class="avatar">
+                        <div class="proof-info">
+                            <h5>Pedro Alvez</h5>
+                            <span>Fase 2 Concluída</span>
+                        </div>
+                    </div>
+                    <p class="proof-text">"Achei que por R$ 20 seria conteúdo fraco. Me enganei. É nível avançado mesmo."</p>
+                    <span class="revenue-tag">+150k Views</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CURRICULUM (ACCORDION) -->
+    <section class="modules">
+        <div class="container">
+            <h2 class="section-title reveal">O Caminho das 6 Fases</h2>
+            
+            <div class="phase-accordion">
+                <!-- Fase 1 -->
+                <details class="phase-item reveal">
+                    <summary>FASE 1: Arquitetura Digital</summary>
+                    <div class="phase-content">
+                        <ul class="module-list">
+                            <li>A Psicologia do Scroll e Atenção.</li>
+                            <li>Engenharia de Perfil (Bio, SEO e Estética).</li>
+                            <li>Branding Visual Profissional no Canva.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <!-- Fase 2 -->
+                <details class="phase-item reveal">
+                    <summary>FASE 2: Mineração de Ouro</summary>
+                    <div class="phase-content">
+                        <ul class="module-list">
+                            <li>Radar de Tendências e Nichos Lucrativos.</li>
+                            <li>Como Evitar Copyright (Criadores Safe).</li>
+                            <li>Organização de Fluxo com Notion.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <!-- Fase 3 -->
+                <details class="phase-item reveal">
+                    <summary>FASE 3: A Fábrica de IA</summary>
+                    <div class="phase-content">
+                        <ul class="module-list">
+                            <li>Edição com OpusClip, Vizard e Auto-Legendas.</li>
+                            <li>Color Grading Cinematográfico e Sound Design.</li>
+                            <li>Clonagem de Voz Ultra-Realista (ElevenLabs).</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <!-- Fase 4 -->
+                <details class="phase-item reveal">
+                    <summary>FASE 4: Engenharia de Distribuição</summary>
+                    <div class="phase-content">
+                        <ul class="module-list">
+                            <li>A Matemática do Watch Time vs Completion Rate.</li>
+                            <li>SEO para Shorts, Reels e TikTok.</li>
+                            <li>Estratégia "Tsunami" de Lançamento.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <!-- Fase 5 -->
+                <details class="phase-item reveal">
+                    <summary>FASE 5: Monetização</summary>
+                    <div class="phase-content">
+                        <ul class="module-list">
+                            <li>Programa de Parceiros Kwai/TikTok/YouTube.</li>
+                            <li>Método "Afiliado Invisível".</li>
+                            <li>CPA Marketing e Gamificação.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <!-- Fase 6 -->
+                <details class="phase-item reveal">
+                    <summary>FASE 6: Escala e Automação</summary>
+                    <div class="phase-content">
+                        <ul class="module-list">
+                            <li>Como Contratar e Gerenciar Editores.</li>
+                            <li>Gestão de Múltiplas Contas (Farm).</li>
+                            <li>Mindset do Escalador Digital.</li>
+                        </ul>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- OFERTA -->
+    <section id="oferta" class="offer-section">
+        <div class="container">
+            <div class="scarcity-bar reveal">
+                <i class="fas fa-clock"></i> OFERTA ENCERRA EM: <span class="countdown" id="timer">15:00</span>
+            </div>
+
+            <div class="price-card reveal">
+                <div class="price-header">
+                    <p style="text-transform: uppercase; letter-spacing: 2px; color: var(--secondary); font-weight: 700; font-size: 0.8rem;">Acesso Vitalício</p>
+                    <div class="old-price">De R$ 197,00</div>
+                    <div class="new-price"><small>R$</small> 20<small>,00</small></div>
+                    <span class="price-tag-sub">Preço Promocional de Lançamento</span>
+                    <div class="installments">ou 12x de R$ 2,50 (sem juros)</div>
+                    <p style="font-size: 0.8rem; color: #555; margin-top: 5px;">Custa menos que um combo de fast food</p>
+                </div>
+
+                <!-- BOTÃO COMPRA - LINK ATUALIZADO -->
+                <a href="https://pay.kiwify.com.br/uqrqMFQ" target="_blank" class="btn btn-pulse" style="width: 100%;">
+                    QUERO MEU ACESSO POR R$ 20
+                </a>
+
+                <ul class="features-list">
+                    <li><i class="fas fa-check"></i> Acesso Imediato às 6 Fases</li>
+                    <li><i class="fas fa-check"></i> Suporte Premium via Comunidade</li>
+                    <li><i class="fas fa-check"></i> Atualizações Vitalícias do Curso</li>
+                </ul>
+
+                <div class="guarantee">
+                    <i class="fas fa-shield-alt" style="font-size: 2rem; color: var(--primary);"></i>
+                    <div style="text-align: left;">
+                        <strong style="color: #fff; display:block; margin-bottom: 5px;">Garantia Incondicional de 7 Dias</strong>
+                        Risco Zero. Se não gostar, devolvemos 100% dos seus R$ 20.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+        <div class="container faq-container">
+            <h2 class="section-title reveal" style="font-size: 2rem;">Dúvidas Frequentes</h2>
+            
+            <div class="faq-item reveal">
+                <summary>Por que o curso custa apenas R$ 20?</summary>
+                <p>É uma estratégia de lançamento para conseguir o maior número de depoimentos e casos de sucesso reais. O valor será reajustado para R$ 197 assim que atingirmos nossa meta de alunos.</p>
+            </div>
+            
+            <div class="faq-item reveal">
+                <summary>Serve para quem nunca editou vídeo na vida?</summary>
+                <p>Sim! A Fase 3 é inteiramente focada em ferramentas de Inteligência Artificial que fazem o trabalho pesado de edição e roteiro para você automaticamente.</p>
+            </div>
+            
+            <div class="faq-item reveal">
+                <summary>Como recebo o acesso após o pagamento?</summary>
+                <p>O sistema é 100% automático. Assim que o pagamento de R$ 20 for aprovado, você recebe um e-mail com seu login e senha na hora.</p>
+            </div>
+
+            <div class="faq-item reveal">
+                <summary>Tem garantia?</summary>
+                <p>Sim, oferecemos 7 dias de garantia. Se você entrar, assistir às aulas e achar que não é para você, devolvemos seu dinheiro.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Academia Viral Master. Todos os direitos reservados.</p>
+            <p style="margin-top: 10px; font-size: 0.75rem; color: #333;">Este site não é afiliado ao Facebook ou Google.</p>
+        </div>
+    </footer>
+
+    <!-- STICKY CTA MOBILE -->
+    <div class="sticky-cta">
+        <div class="sticky-content">
+            <div class="sticky-price">
+                <span>Oferta Limitada</span>
+                <span>Só R$ 20,00</span>
+            </div>
+            <!-- BOTÃO STICKY - LINK ATUALIZADO -->
+            <a href="https://pay.kiwify.com.br/uqrqMFQ" target="_blank" class="btn sticky-btn">
+                COMPRAR AGORA
+            </a>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        /* =========================================
+           1. TOAST NOTIFICATION SYSTEM
+           ========================================= */
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            
+            const icon = type === 'success' ? 'fa-check-circle' : 'fa-info-circle';
+            
+            toast.innerHTML = `
+                <i class="fas ${icon}"></i>
+                <span>${message}</span>
+            `;
+            
+            container.appendChild(toast);
+            
+            // Trigger animation
+            requestAnimationFrame(() => {
+                toast.classList.add('show');
+            });
+
+            // Remove after 3 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => {
+                    toast.remove();
+                }, 400); // Wait for transition out
+            }, 3000);
+        }
+
+        /* =========================================
+           2. COUNTDOWN TIMER
+           ========================================= */
+        function startTimer(duration, display) {
+            let timer = duration, minutes, seconds;
+            
+            const interval = setInterval(function () {
+                minutes = parseInt(timer / 60, 10);
+                seconds = parseInt(timer % 60, 10);
+
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                display.textContent = minutes + ":" + seconds;
+
+                if (--timer < 0) {
+                    // Reset or stop logic
+                    timer = duration; 
+                }
+            }, 1000);
+        }
+
+        /* =========================================
+           3. SCROLL REVEAL (IntersectionObserver)
+           ========================================= */
+        function initScrollReveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // Optional: stop observing once revealed
+                        // observer.unobserve(entry.target); 
+                    }
+                });
+            }, { 
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            });
+            
+            reveals.forEach(reveal => observer.observe(reveal));
+        }
+
+        /* =========================================
+           4. ADVANCED CANVAS ANIMATION (Viral Network)
+           ========================================= */
+        let canvas, ctx, particles = [];
+        let mode = 'normal';
+        
+        // Mouse interaction
+        let mouse = { x: null, y: null, radius: 150 };
+
+        window.addEventListener('mousemove', (event) => {
+            mouse.x = event.x;
+            mouse.y = event.y;
+        });
+        
+        // Reset mouse when leaving window
+        window.addEventListener('mouseout', () => {
+            mouse.x = undefined;
+            mouse.y = undefined;
+        });
+
+        // Configuration for modes
+        const config = {
+            normal: { color: '#7000ff', connectionColor: 'rgba(112, 0, 255, 0.4)', speed: 1, dist: 120 },
+            viral: { color: '#ff4757', connectionColor: 'rgba(255, 71, 87, 0.5)', speed: 3, dist: 140 },
+            ai:     { color: '#00ff9d', connectionColor: 'rgba(0, 255, 157, 0.4)', speed: 0.5, dist: 200 }
+        };
+
+        function setMode(newMode) {
+            mode = newMode;
+            
+            // Update UI buttons
+            document.querySelectorAll('.sim-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('mode-' + newMode).classList.add('active');
+            
+            // Show toast feedback
+            if(mode === 'viral') showToast('Simulação: Modo Viral Ativado (Alta Energia)');
+            if(mode === 'ai') showToast('Simulação: IA Boost (Otimização Neural)');
+            if(mode === 'normal') showToast('Simulação: Rede Neural Padrão');
+        }
+
+        class Particle {
+            constructor() {
+                this.init();
+            }
+
+            init() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1; // Size 1-3
+                // Random velocity vector
+                this.vx = (Math.random() - 0.5) * config.normal.speed;
+                this.vy = (Math.random() - 0.5) * config.normal.speed;
+            }
+
+            update(currentSpeed) {
+                // Move
+                this.x += this.vx * currentSpeed;
+                this.y += this.vy * currentSpeed;
+
+                // Bounce off edges
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+
+                // Mouse Interaction (Repulsion)
+                if (mouse.x != null) {
+                    let dx = mouse.x - this.x;
+                    let dy = mouse.y - this.y;
+                    let distance = Math.sqrt(dx*dx + dy*dy);
+                    
+                    if (distance < mouse.radius) {
+                        const forceDirectionX = dx / distance;
+                        const forceDirectionY = dy / distance;
+                        const force = (mouse.radius - distance) / mouse.radius;
+                        const directionX = forceDirectionX * force * 3;
+                        const directionY = forceDirectionY * force * 3;
+                        
+                        this.x -= directionX;
+                        this.y -= directionY;
+                    }
+                }
+            }
+
+            draw(color) {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = color;
+                ctx.fill();
+            }
+        }
+
+        function initCanvas() {
+            canvas = document.getElementById('viral-canvas');
+            ctx = canvas.getContext('2d');
+            resizeCanvas();
+            
+            window.addEventListener('resize', resizeCanvas);
+            
+            // Adjust particle count for mobile performance
+            const particleCount = window.innerWidth < 768 ? 50 : 90;
+            
+            for(let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+            
+            animateCanvas();
+        }
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            // Re-initialize particles to avoid stretching if resized significantly
+            // particles = []; // Optional: clear and recreate
+            // for(let i = 0; i < (window.innerWidth < 768 ? 50 : 90); i++) particles.push(new Particle());
+        }
+
+        function animateCanvas() {
+            requestAnimationFrame(animateCanvas);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const settings = config[mode];
+
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update(settings.speed);
+                particles[i].draw(settings.color);
+
+                // Connect particles
+                for (let j = i; j < particles.length; j++) {
+                    let dx = particles[i].x - particles[j].x;
+                    let dy = particles[i].y - particles[j].y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < settings.dist) {
+                        ctx.beginPath();
+                        // Opacity based on distance
+                        let opacity = 1 - (distance / settings.dist);
+                        
+                        // Parse rgba string to insert opacity dynamically
+                        // Simplified approach: modify color string directly or use globalAlpha
+                        ctx.globalAlpha = opacity;
+                        ctx.strokeStyle = settings.connectionColor;
+                        ctx.lineWidth = 1;
+                        
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                        ctx.globalAlpha = 1; // Reset
+                    }
+                }
+            }
+        }
+
+        /* =========================================
+           INITIALIZATION
+           ========================================= */
+        window.onload = function () {
+            // 15 Minutes in seconds
+            const fifteenMinutes = 60 * 15;
+            const display = document.querySelector('#timer');
+            
+            startTimer(fifteenMinutes, display);
+            initScrollReveal();
+            initCanvas();
+        };
+    </script>
+</body>
+</html>
